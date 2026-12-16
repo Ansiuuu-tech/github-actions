@@ -1,5 +1,10 @@
 name: jobs test
-on: workflow_dispatch
+on: 
+    workflow_run:
+        workflows: [second-workflow]
+        types:
+            - completed
+
 jobs:
     validate-html:
         runs-on: ubuntu-latest
@@ -29,6 +34,6 @@ jobs:
 
             - name: check code
               run: npx htmlhint index.html
-                 
+
 
               
